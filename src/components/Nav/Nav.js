@@ -69,12 +69,10 @@ const Nav = function() {
 
                     </ul>
                     
-                    {
-                        !loggedIn.isAdmin &&
+                    {/* !loggedIn.isAdmin &&
                         <div>
                             <Search />
-                        </div>
-                    }
+                        </div> */}
                 </div>
             </div>
         </nav>
