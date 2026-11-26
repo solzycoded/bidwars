@@ -10,5 +10,5 @@ const categoryRouter = express.Router();
 categoryRouter.post(`/create`, authenticateJWT, create(), categoryController.create);
 
 categoryRouter.get(`/index`, categoryController.index);
-
+ 
 export default categoryRouter;
