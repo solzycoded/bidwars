@@ -8,7 +8,7 @@ import Duration from "../../models/duration.js";
 
 import { CustomValidationType } from "../../utils/Types.js";
 
-const itemNameExists = async (value: string): Promise<CustomValidationType> => {
+const itemNameExists = async (value: string): Promise<CustomValidationType> => {// custom function to validate item name (title)
     const query: {title: string} = { title: value };
 
     try {
@@ -37,10 +37,11 @@ export const itemTitleExists = () => { // a middleware to validate the title par
 
 export const create = () => {
     const categoryIsValid = async (value: string): Promise<CustomValidationType> => {
-        const query: {name: string} = { name: value };
+        const query: {_id: string} = { _id: value };
 
         try {
             const categoryDoc = await Category.findOne(query);
+
             if (!categoryDoc) {
                 const error: Error = new Error(`The Category which you provided, does not exist!`);
 
@@ -127,24 +128,24 @@ export const create = () => {
                 bail: true,
             }
         },
-        previousCondition: {
-            notEmpty: {
-                errorMessage: "Item's previous condition cannot be empty."
-            },
-            custom: {
-                options: itemConditionIsValid,
-                bail: true,
-            }
-        },
-        currentCondition: {
-            notEmpty: {
-                errorMessage: "Item's current condition cannot be empty."
-            },
-            custom: {
-                options: itemConditionIsValid,
-                bail: true,
-            }
-        },
+        // previousCondition: {
+        //     notEmpty: {
+        //         errorMessage: "Item's previous condition cannot be empty."
+        //     },
+        //     custom: {
+        //         options: itemConditionIsValid,
+        //         bail: true,
+        //     }
+        // },
+        // currentCondition: {
+        //     notEmpty: {
+        //         errorMessage: "Item's current condition cannot be empty."
+        //     },
+        //     custom: {
+        //         options: itemConditionIsValid,
+        //         bail: true,
+        //     }
+        // },
         purchaseDuration: {
             notEmpty: {
                 errorMessage: "Item's purchase duration cannot be empty."
@@ -153,14 +154,14 @@ export const create = () => {
                 errorMessage: "Purchase Duration isn't valid! It must be a number."
             }
         },
-        acquisitionPeriod: {
-            notEmpty: {
-                errorMessage: "Item's Acquisition Period cannot be empty (e.g. day(s), week(s), etc.)."
-            },
-            custom: {
-                options: itemAquisitionPeriodIsValid,
-                bail: true,
-            }
-        },
+        // acquisitionPeriod: {
+        //     notEmpty: {
+        //         errorMessage: "Item's Acquisition Period cannot be empty (e.g. day(s), week(s), etc.)."
+        //     },
+        //     custom: {
+        //         options: itemAquisitionPeriodIsValid,
+        //         bail: true,
+        //     }
+        // },
     })
 }

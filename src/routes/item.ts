@@ -12,5 +12,5 @@ const itemRouter = express.Router();
 itemRouter.get(`/validate-title/:title`, authenticateJWT, itemTitleExists(), itemController.validateTitle); // check if the provided item name already exists
 
 itemRouter.post(`/create/:username`, create(), authenticateJWT, itemController.create); // create the item
-
+ 
 export default itemRouter;

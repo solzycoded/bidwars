@@ -6,7 +6,7 @@ import { create } from "./validation/category-validator.js";
 import authenticateJWT from "../middlewares/authentication.js";
 
 const categoryRouter = express.Router();
-
+ 
 categoryRouter.post(`/create`, authenticateJWT, create(), categoryController.create);
 
 categoryRouter.get(`/index`, categoryController.index);

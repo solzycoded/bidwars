@@ -38,7 +38,7 @@ export const itemTitleExists = () => {
 };
 export const create = () => {
     const categoryIsValid = (value) => __awaiter(void 0, void 0, void 0, function* () {
-        const query = { name: value };
+        const query = { _id: value };
         try {
             const categoryDoc = yield Category.findOne(query);
             if (!categoryDoc) {
@@ -119,24 +119,24 @@ export const create = () => {
                 bail: true,
             }
         },
-        previousCondition: {
-            notEmpty: {
-                errorMessage: "Item's previous condition cannot be empty."
-            },
-            custom: {
-                options: itemConditionIsValid,
-                bail: true,
-            }
-        },
-        currentCondition: {
-            notEmpty: {
-                errorMessage: "Item's current condition cannot be empty."
-            },
-            custom: {
-                options: itemConditionIsValid,
-                bail: true,
-            }
-        },
+        // previousCondition: {
+        //     notEmpty: {
+        //         errorMessage: "Item's previous condition cannot be empty."
+        //     },
+        //     custom: {
+        //         options: itemConditionIsValid,
+        //         bail: true,
+        //     }
+        // },
+        // currentCondition: {
+        //     notEmpty: {
+        //         errorMessage: "Item's current condition cannot be empty."
+        //     },
+        //     custom: {
+        //         options: itemConditionIsValid,
+        //         bail: true,
+        //     }
+        // },
         purchaseDuration: {
             notEmpty: {
                 errorMessage: "Item's purchase duration cannot be empty."
@@ -145,14 +145,14 @@ export const create = () => {
                 errorMessage: "Purchase Duration isn't valid! It must be a number."
             }
         },
-        acquisitionPeriod: {
-            notEmpty: {
-                errorMessage: "Item's Acquisition Period cannot be empty (e.g. day(s), week(s), etc.)."
-            },
-            custom: {
-                options: itemAquisitionPeriodIsValid,
-                bail: true,
-            }
-        },
+        // acquisitionPeriod: {
+        //     notEmpty: {
+        //         errorMessage: "Item's Acquisition Period cannot be empty (e.g. day(s), week(s), etc.)."
+        //     },
+        //     custom: {
+        //         options: itemAquisitionPeriodIsValid,
+        //         bail: true,
+        //     }
+        // },
     });
 };
